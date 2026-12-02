@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="android_green">#3DDC84</color>
+    <color name="android_green_primary">#0D854A</color>
+    <color name="android_green_deep">#0F9D58</color>
+    <color name="android_green_container_light">#D6F7E5</color>
+    <color name="android_green_on_container_light">#05381E</color>
+    <color name="android_green_container_dark">#145334</color>
+    <color name="android_green_on_primary_dark">#00391C</color>
+
+    <color name="surface_light">#FFFFFF</color>
+    <color name="surface_dark">#111613</color>
+    <color name="surface_container_light">#F3FAF6</color>
+    <color name="surface_container_dark">#16201B</color>
+
+    <color name="fab_bg_translucent">#CC0F9D58</color>
+    <color name="fab_bg_active">#E60B7A43</color>
+    <color name="fab_stroke">#4DFFFFFF</color>
+    <color name="fab_content">#FFFFFF</color>
+    <color name="launcher_bg_start">#3DDC84</color>
+    <color name="launcher_bg_end">#0F9D58</color>
+
+    <color name="podcasts_purple">#872EC4</color>
+    <color name="podcasts_purple_fill">#872EC4</color>
+    <color name="podcasts_purple_stroke">#80872EC4</color>
+</resources>

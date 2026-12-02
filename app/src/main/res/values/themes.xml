@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ApplePodcasts" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/android_green_primary</item>
+        <item name="colorOnPrimary">@color/fab_content</item>
+        <item name="colorPrimaryContainer">@color/android_green_container_light</item>
+        <item name="colorOnPrimaryContainer">@color/android_green_on_container_light</item>
+        <item name="colorSecondary">@color/android_green_primary</item>
+        <item name="colorOnSecondary">@color/fab_content</item>
+        <item name="colorSecondaryContainer">@color/android_green_container_light</item>
+        <item name="colorOnSecondaryContainer">@color/android_green_on_container_light</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_light</item>
+        <item name="colorSurfaceContainer">@color/surface_container_light</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_container_light</item>
+        <item name="android:colorBackground">@color/surface_light</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.ApplePodcasts.MaterialAlertDialog</item>
+    </style>
+
+    <style name="ThemeOverlay.ApplePodcasts.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.ApplePodcasts.Dialog</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Widget.ApplePodcasts.Dialog.Title.Text</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.ApplePodcasts.Dialog.Button</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.ApplePodcasts.Dialog.Button</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.ApplePodcasts.Dialog.Button</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.ApplePodcasts.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Widget.ApplePodcasts.Dialog.Title.Text" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.ApplePodcasts.Dialog.Button" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:minHeight">38dp</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+</resources>
