@@ -2,6 +2,8 @@
 
 用于在 Android 12+ 设备上以全屏沉浸式 WebView 加载 [Apple Podcasts](https://podcasts.apple.com) 并解决后台播放、系统媒体控制、单集音频下载与睡眠定时的原生 Android 客户端工程。
 
+我是用 Antigravity 做的，如果需要增加什么功能，自己把库下载去丢给 AI 改啊。
+
 ## 应用截图
 
 <p align="center">
