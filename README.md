@@ -2,6 +2,12 @@
 
 用于在 Android 12+ 设备上以全屏沉浸式 WebView 加载 [Apple Podcasts](https://podcasts.apple.com) 并解决后台播放、系统媒体控制、单集音频下载与睡眠定时的原生 Android 客户端工程。
 
+## 应用截图
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ee60a601-a8e1-4542-8181-3263ef23e766" width="280" alt="应用截图" />
+</p>
+
 ## 核心功能
 
 - **后台持续播放**：将 `BackgroundWebView` 独立托管在 `Activity` 生命周期之外（结合 `MutableContextWrapper` 与 `mediaPlayback` 前台服务），切后台、息屏、旋转屏幕均不中断音频；从“最近任务”划掉 App 或在菜单点击“停止并退出后台”时停止播放、清除通知并释放资源。
