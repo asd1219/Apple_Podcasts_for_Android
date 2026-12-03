@@ -7,7 +7,7 @@
 ## 应用截图
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d718e754-0794-4b6f-8104-e79e72749a5e" width="280" alt="应用截图" />
+  <img src="https://github.com/user-attachments/assets/c4d47260-3642-41ce-b00f-4d435ec0835d" width="280" alt="应用截图" />
 </p>
 
 ## 核心功能
