@@ -39,6 +39,7 @@
     </style>
 
     <style name="Widget.ApplePodcasts.Dialog.Button" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_marginStart">8dp</item>
         <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
         <item name="android:textSize">13sp</item>
         <item name="android:minHeight">38dp</item>

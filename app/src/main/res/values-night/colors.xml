@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="fab_bg_translucent">#CC559938</color>
+    <color name="fab_bg_active">#E6437A2C</color>
+
     <color name="podcasts_purple">#BF5AF2</color>
     <color name="podcasts_purple_fill">#9B3AD8</color>
     <color name="podcasts_purple_stroke">#80BF5AF2</color>

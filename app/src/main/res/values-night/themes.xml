@@ -4,11 +4,11 @@
         <item name="colorPrimary">@color/android_green</item>
         <item name="colorOnPrimary">@color/android_green_on_primary_dark</item>
         <item name="colorPrimaryContainer">@color/android_green_container_dark</item>
-        <item name="colorOnPrimaryContainer">@color/android_green_container_light</item>
+        <item name="colorOnPrimaryContainer">@color/android_green_on_container_dark</item>
         <item name="colorSecondary">@color/android_green</item>
         <item name="colorOnSecondary">@color/android_green_on_primary_dark</item>
         <item name="colorSecondaryContainer">@color/android_green_container_dark</item>
-        <item name="colorOnSecondaryContainer">@color/android_green_container_light</item>
+        <item name="colorOnSecondaryContainer">@color/android_green_on_container_dark</item>
         <item name="colorSurfaceContainerLow">@color/surface_container_dark</item>
         <item name="colorSurfaceContainer">@color/surface_container_dark</item>
         <item name="colorSurfaceContainerHigh">@color/surface_container_dark</item>
