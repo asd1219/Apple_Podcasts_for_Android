@@ -17,9 +17,13 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.nick.applepodcasts.R
 import com.nick.applepodcasts.databinding.BottomSheetControlsBinding
+import com.nick.applepodcasts.databinding.DialogProxySettingsBinding
 import com.nick.applepodcasts.service.AudioDownloader
+import com.nick.applepodcasts.service.CustomProxyConfig
+import com.nick.applepodcasts.service.CustomProxyManager
 import com.nick.applepodcasts.service.DownloadResult
 import com.nick.applepodcasts.service.PlaybackService
+import com.nick.applepodcasts.service.ProxyProtocol
 import com.nick.applepodcasts.service.SleepTimerManager
 import com.nick.applepodcasts.service.SleepTimerState
 import com.nick.applepodcasts.webview.PodcastWebViewManager
@@ -33,7 +37,9 @@ class ControlBottomSheetDialog(
     private var dialog: BottomSheetDialog? = null
     private var currentBinding: BottomSheetControlsBinding? = null
     private var stateJob: Job? = null
+    private var proxyStateJob: Job? = null
     private var isResolvingDownload = false
+    private var isUpdatingProxySwitch = false
 
     fun show() {
         if (dialog?.isShowing == true || activity.isFinishing || activity.isDestroyed) {
@@ -47,6 +53,8 @@ class ControlBottomSheetDialog(
                 if (dialog === this) {
                     stateJob?.cancel()
                     stateJob = null
+                    proxyStateJob?.cancel()
+                    proxyStateJob = null
                     currentBinding = null
                     dialog = null
                 }
@@ -66,11 +74,19 @@ class ControlBottomSheetDialog(
         bindActions(binding, sheetDialog)
         updateBatteryStatus(binding, activity)
         updateDownloadButtonState(binding)
+        renderProxyState(binding, CustomProxyManager.config.value)
 
         stateJob?.cancel()
         stateJob = activity.lifecycleScope.launch {
             SleepTimerManager.state.collect { state ->
                 renderTimerState(binding, state)
+            }
+        }
+
+        proxyStateJob?.cancel()
+        proxyStateJob = activity.lifecycleScope.launch {
+            CustomProxyManager.config.collect { proxyConfig ->
+                renderProxyState(binding, proxyConfig)
             }
         }
 
@@ -109,6 +125,17 @@ class ControlBottomSheetDialog(
 
         binding.btnTimerCancel.setOnClickListener {
             SleepTimerManager.cancel()
+        }
+
+        binding.switchProxyEnabled.setOnCheckedChangeListener { _, isChecked ->
+            if (isUpdatingProxySwitch) {
+                return@setOnCheckedChangeListener
+            }
+            handleProxySwitchToggled(binding, isChecked)
+        }
+
+        binding.btnProxySettings.setOnClickListener {
+            showProxySettingsDialog(enableOnSave = false)
         }
 
         binding.btnRefresh.setOnClickListener {
@@ -197,6 +224,174 @@ class ControlBottomSheetDialog(
                 binding.layoutActiveTimerActions.isVisible = true
                 binding.btnTimerExtend15.isVisible = false
                 binding.btnTimerCancel.isVisible = true
+            }
+        }
+    }
+
+    private fun renderProxyState(
+        binding: BottomSheetControlsBinding,
+        config: CustomProxyConfig
+    ) {
+        isUpdatingProxySwitch = true
+        binding.switchProxyEnabled.isChecked = config.isActive
+        isUpdatingProxySwitch = false
+
+        val hasValidEndpoint = config.cleanHost.isNotEmpty() && config.port in 1..65535
+        binding.btnProxySettings.text = if (hasValidEndpoint) {
+            activity.getString(R.string.proxy_button_configured, config.toSummaryText())
+        } else {
+            activity.getString(R.string.proxy_button_unconfigured)
+        }
+    }
+
+    private fun handleProxySwitchToggled(
+        binding: BottomSheetControlsBinding,
+        enabled: Boolean
+    ) {
+        if (!CustomProxyManager.isWebViewProxySupported()) {
+            isUpdatingProxySwitch = true
+            binding.switchProxyEnabled.isChecked = false
+            isUpdatingProxySwitch = false
+            Toast.makeText(activity, R.string.proxy_unsupported, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        val current = CustomProxyManager.config.value
+        val hasValidEndpoint = current.cleanHost.isNotEmpty() && current.port in 1..65535
+        if (enabled && !hasValidEndpoint) {
+            isUpdatingProxySwitch = true
+            binding.switchProxyEnabled.isChecked = false
+            isUpdatingProxySwitch = false
+            Toast.makeText(activity, R.string.proxy_configure_first, Toast.LENGTH_SHORT).show()
+            showProxySettingsDialog(enableOnSave = true)
+            return
+        }
+
+        val updated = current.copy(enabled = enabled)
+        applyProxyConfig(updated, showSavedOnlyWhenDisabled = false)
+    }
+
+    private fun showProxySettingsDialog(enableOnSave: Boolean) {
+        if (activity.isFinishing || activity.isDestroyed) {
+            return
+        }
+        if (!CustomProxyManager.isWebViewProxySupported()) {
+            Toast.makeText(activity, R.string.proxy_unsupported, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        val current = CustomProxyManager.config.value
+        val dialogBinding = DialogProxySettingsBinding.inflate(activity.layoutInflater)
+
+        dialogBinding.toggleProxyProtocol.check(
+            when (current.protocol) {
+                ProxyProtocol.HTTP -> R.id.btnProtocolHttp
+                ProxyProtocol.SOCKS5 -> R.id.btnProtocolSocks5
+            }
+        )
+        dialogBinding.etProxyHost.setText(current.cleanHost)
+        dialogBinding.etProxyPort.setText(current.port.toString())
+
+        dialogBinding.toggleProxyProtocol.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            val currentPortText = dialogBinding.etProxyPort.text?.toString()?.trim().orEmpty()
+            if (checkedId == R.id.btnProtocolSocks5 &&
+                (currentPortText.isEmpty() || currentPortText == CustomProxyConfig.DEFAULT_HTTP_PORT.toString())
+            ) {
+                dialogBinding.etProxyPort.setText(CustomProxyConfig.DEFAULT_SOCKS_PORT.toString())
+            } else if (checkedId == R.id.btnProtocolHttp &&
+                (currentPortText.isEmpty() || currentPortText == CustomProxyConfig.DEFAULT_SOCKS_PORT.toString())
+            ) {
+                dialogBinding.etProxyPort.setText(CustomProxyConfig.DEFAULT_HTTP_PORT.toString())
+            }
+        }
+
+        val alertDialog = MaterialAlertDialogBuilder(activity)
+            .setTitle(R.string.proxy_dialog_title)
+            .setView(dialogBinding.root)
+            .setNegativeButton(R.string.proxy_cancel, null)
+            .setPositiveButton(R.string.proxy_save, null)
+            .create()
+
+        alertDialog.setOnShowListener {
+            alertDialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                dialogBinding.tilProxyHost.error = null
+                dialogBinding.tilProxyPort.error = null
+
+                val protocol = if (dialogBinding.toggleProxyProtocol.checkedButtonId == R.id.btnProtocolSocks5) {
+                    ProxyProtocol.SOCKS5
+                } else {
+                    ProxyProtocol.HTTP
+                }
+
+                val rawHost = dialogBinding.etProxyHost.text?.toString()?.trim().orEmpty()
+                val rawPort = dialogBinding.etProxyPort.text?.toString()?.trim().orEmpty()
+
+                val cleanHost = rawHost
+                    .removePrefix("http://")
+                    .removePrefix("https://")
+                    .removePrefix("socks5://")
+                    .removePrefix("socks://")
+                    .trim()
+                    .trimEnd('/')
+
+                val parsedPort = rawPort.toIntOrNull()
+                if (cleanHost.isEmpty()) {
+                    dialogBinding.tilProxyHost.error = activity.getString(R.string.proxy_err_host_required)
+                    return@setOnClickListener
+                }
+                if (cleanHost.any { it.isWhitespace() } || cleanHost.contains('/') || cleanHost.contains('@')) {
+                    dialogBinding.tilProxyHost.error = activity.getString(R.string.proxy_err_host_invalid)
+                    return@setOnClickListener
+                }
+                if (parsedPort == null || parsedPort !in 1..65535) {
+                    dialogBinding.tilProxyPort.error = activity.getString(R.string.proxy_err_port_invalid)
+                    return@setOnClickListener
+                }
+
+                val updated = CustomProxyConfig(
+                    enabled = current.enabled || enableOnSave,
+                    protocol = protocol,
+                    host = cleanHost,
+                    port = parsedPort
+                )
+
+                applyProxyConfig(updated, showSavedOnlyWhenDisabled = true)
+                alertDialog.dismiss()
+            }
+        }
+
+        alertDialog.show()
+    }
+
+    private fun applyProxyConfig(
+        updated: CustomProxyConfig,
+        showSavedOnlyWhenDisabled: Boolean
+    ) {
+        CustomProxyManager.updateConfig(activity, updated) { applied, errorMessage ->
+            if (activity.isDestroyed) return@updateConfig
+            if (!applied) {
+                Toast.makeText(
+                    activity,
+                    activity.getString(
+                        R.string.proxy_apply_failed,
+                        errorMessage.orEmpty().ifBlank { activity.getString(R.string.error_unknown) }
+                    ),
+                    Toast.LENGTH_LONG
+                ).show()
+                return@updateConfig
+            }
+            val toastText = when {
+                updated.isActive ->
+                    activity.getString(R.string.proxy_applied_enabled, updated.toSummaryText())
+                showSavedOnlyWhenDisabled ->
+                    activity.getString(R.string.proxy_saved_config, updated.toSummaryText())
+                else ->
+                    activity.getString(R.string.proxy_applied_disabled)
+            }
+            Toast.makeText(activity, toastText, Toast.LENGTH_SHORT).show()
+            if (PodcastWebViewManager.hasPageLoadError.value) {
+                PodcastWebViewManager.retryAfterError()
             }
         }
     }

@@ -162,7 +162,7 @@ object PlaybackFailureDiagnoser {
                 }
 
                 is PageResolveResult.Found -> {
-                    val host = extractHostOrFallback(directProbe.audioUrl)
+                    val host = extractHostOrFallback(context, directProbe.audioUrl)
                     return alert(
                         title = context.getString(R.string.playback_err_title_decode),
                         message = context.getString(R.string.playback_err_msg_decode, host)
@@ -198,7 +198,7 @@ object PlaybackFailureDiagnoser {
                 if (episodeProbe.isExplicit && signal.isSignedOut) {
                     return explicitAlert(context, isSignedOut = true)
                 }
-                val host = extractHostOrFallback(resolved.audioUrl)
+                val host = extractHostOrFallback(context, resolved.audioUrl)
                 return alert(
                     title = context.getString(R.string.playback_err_title_decode),
                     message = context.getString(R.string.playback_err_msg_decode, host)
@@ -243,7 +243,7 @@ object PlaybackFailureDiagnoser {
         context: Context,
         err: SubresourceErrorRecord
     ): PlaybackIssueAlert? {
-        val host = err.host.ifBlank { "unknown" }
+        val host = err.host.ifBlank { context.getString(R.string.common_unknown_host) }
         if (err.httpCode > 0) {
             return when (err.httpCode) {
                 401, 403 -> alert(
@@ -323,13 +323,14 @@ object PlaybackFailureDiagnoser {
         context: Context,
         reason: DownloadFailureReason
     ): PlaybackIssueAlert {
+        val unknownHost = context.getString(R.string.common_unknown_host)
         return when (reason) {
             is DownloadFailureReason.AccessDenied -> alert(
                 title = context.getString(R.string.playback_err_title_access_denied),
                 message = context.getString(
                     R.string.playback_err_msg_access_denied,
                     reason.httpCode,
-                    reason.host.ifBlank { "unknown" }
+                    reason.host.ifBlank { unknownHost }
                 )
             )
 
@@ -338,7 +339,7 @@ object PlaybackFailureDiagnoser {
                 message = context.getString(
                     R.string.playback_err_msg_source_gone,
                     reason.httpCode,
-                    reason.host.ifBlank { "unknown" }
+                    reason.host.ifBlank { unknownHost }
                 )
             )
 
@@ -347,7 +348,7 @@ object PlaybackFailureDiagnoser {
                 message = context.getString(
                     R.string.playback_err_msg_server,
                     reason.httpCode,
-                    reason.host.ifBlank { "unknown" }
+                    reason.host.ifBlank { unknownHost }
                 )
             )
 
@@ -355,7 +356,7 @@ object PlaybackFailureDiagnoser {
                 title = context.getString(R.string.playback_err_title_network),
                 message = context.getString(
                     R.string.playback_err_msg_timeout,
-                    reason.host.ifBlank { "unknown" }
+                    reason.host.ifBlank { unknownHost }
                 )
             )
 
@@ -363,7 +364,7 @@ object PlaybackFailureDiagnoser {
                 title = context.getString(R.string.playback_err_title_network),
                 message = context.getString(
                     R.string.playback_err_msg_dns,
-                    reason.host.ifBlank { "unknown" }
+                    reason.host.ifBlank { unknownHost }
                 )
             )
 
@@ -371,7 +372,7 @@ object PlaybackFailureDiagnoser {
                 title = context.getString(R.string.playback_err_title_network),
                 message = context.getString(
                     R.string.playback_err_msg_ssl,
-                    reason.host.ifBlank { "unknown" }
+                    reason.host.ifBlank { unknownHost }
                 )
             )
 
@@ -379,7 +380,7 @@ object PlaybackFailureDiagnoser {
                 title = context.getString(R.string.playback_err_title_network),
                 message = context.getString(
                     R.string.playback_err_msg_timeout,
-                    reason.host.ifBlank { "unknown" }
+                    reason.host.ifBlank { unknownHost }
                 )
             )
 
@@ -412,8 +413,10 @@ object PlaybackFailureDiagnoser {
             }
         )
 
-    private fun extractHostOrFallback(url: String): String =
-        runCatching { Uri.parse(url).host.orEmpty() }.getOrDefault("").ifBlank { "unknown" }
+    private fun extractHostOrFallback(context: Context, url: String): String =
+        runCatching { Uri.parse(url).host.orEmpty() }
+            .getOrDefault("")
+            .ifBlank { context.getString(R.string.common_unknown_host) }
 
     private fun alert(title: String, message: String): PlaybackIssueAlert =
         PlaybackIssueAlert(

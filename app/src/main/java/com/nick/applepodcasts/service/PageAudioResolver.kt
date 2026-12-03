@@ -709,7 +709,7 @@ object PageAudioResolver {
             val host = extractHost(currentUrl)
             var connection: HttpURLConnection? = null
             try {
-                val conn = (URL(currentUrl).openConnection() as HttpURLConnection).apply {
+                val conn = CustomProxyManager.openHttpConnection(URL(currentUrl)).apply {
                     connectTimeout = TIMEOUT_MS
                     readTimeout = TIMEOUT_MS
                     instanceFollowRedirects = false
@@ -835,7 +835,7 @@ object PageAudioResolver {
         val httpsUrl = "https://" + url.substring(7)
         var connection: HttpURLConnection? = null
         return try {
-            val conn = (URL(httpsUrl).openConnection() as HttpURLConnection).apply {
+            val conn = CustomProxyManager.openHttpConnection(URL(httpsUrl)).apply {
                 connectTimeout = HTTPS_UPGRADE_TIMEOUT_MS
                 readTimeout = HTTPS_UPGRADE_TIMEOUT_MS
                 instanceFollowRedirects = true
@@ -1050,7 +1050,7 @@ object PageAudioResolver {
         var fuzzyMatch: PageResolveResult.Found? = null
 
         try {
-            val conn = (URL(feedUrl).openConnection() as HttpURLConnection).apply {
+            val conn = CustomProxyManager.openHttpConnection(URL(feedUrl)).apply {
                 connectTimeout = TIMEOUT_MS
                 readTimeout = TIMEOUT_MS
                 instanceFollowRedirects = true
@@ -1217,7 +1217,7 @@ object PageAudioResolver {
     ): String? {
         var connection: HttpURLConnection? = null
         return try {
-            val conn = (URL(urlString).openConnection() as HttpURLConnection).apply {
+            val conn = CustomProxyManager.openHttpConnection(URL(urlString)).apply {
                 connectTimeout = TIMEOUT_MS
                 readTimeout = TIMEOUT_MS
                 instanceFollowRedirects = true

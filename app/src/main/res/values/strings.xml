@@ -1,101 +1,134 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Apple Podcasts</string>
+    <string name="app_name" translatable="false">Apple Podcasts</string>
 
-    <!-- 通知渠道与媒体控制 -->
-    <string name="notification_channel_playback_name">播客后台播放</string>
-    <string name="notification_channel_playback_description">用于在后台播放播客并在通知栏和锁屏界面提供音频控制</string>
-    <string name="notification_default_title">Apple Podcasts</string>
-    <string name="notification_default_subtitle">准备播放</string>
-    <string name="action_play">播放</string>
-    <string name="action_pause">暂停</string>
-    <string name="action_replay_15">快退 15 秒</string>
-    <string name="action_forward_30">快进 30 秒</string>
+    <!-- Notification channels & media controls -->
+    <string name="notification_channel_playback_name">Background Playback</string>
+    <string name="notification_channel_playback_description">Plays podcasts in the background and provides audio controls in the notification shade and lock screen</string>
+    <string name="notification_channel_download_name">Podcast Audio Downloads</string>
+    <string name="notification_channel_download_description">Shows progress and results when downloading podcast audio through a custom proxy</string>
+    <string name="notification_default_title" translatable="false">Apple Podcasts</string>
+    <string name="notification_default_subtitle">Ready to play</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_replay_15">Rewind 15s</string>
+    <string name="action_forward_30">Forward 30s</string>
 
-    <!-- 悬浮球与底部菜单 -->
-    <string name="fab_menu_cd">打开工具与睡眠定时菜单</string>
-    <string name="menu_title">Apple Podcasts for Android</string>
-    <string name="sleep_timer_section_title">睡眠定时</string>
-    <string name="sleep_timer_inactive">未开启</string>
-    <string name="sleep_timer_30_min">30 分钟</string>
-    <string name="sleep_timer_45_min">45 分钟</string>
-    <string name="sleep_timer_60_min">60 分钟</string>
-    <string name="sleep_timer_90_min">90 分钟</string>
-    <string name="sleep_timer_extend_15">+15 分钟</string>
-    <string name="sleep_timer_end_of_episode">本集结束时停止</string>
-    <string name="sleep_timer_end_of_episode_short">本集结束</string>
-    <string name="sleep_timer_cancel">取消定时</string>
-    <string name="sleep_timer_remaining_prefix">剩余 %1$s</string>
-    <string name="sleep_timer_end_of_episode_active">将在本集结束时停止</string>
-    <string name="sleep_timer_fading_out">音量淡出中…</string>
+    <!-- Floating button & bottom sheet menu -->
+    <string name="fab_menu_cd">Open tools and sleep timer menu</string>
+    <string name="menu_title" translatable="false">Apple Podcasts for Android</string>
+    <string name="sleep_timer_section_title">Sleep Timer</string>
+    <string name="sleep_timer_inactive">Timer off</string>
+    <string name="sleep_timer_30_min">30 min</string>
+    <string name="sleep_timer_45_min">45 min</string>
+    <string name="sleep_timer_60_min">60 min</string>
+    <string name="sleep_timer_90_min">90 min</string>
+    <string name="sleep_timer_extend_15">+15 min</string>
+    <string name="sleep_timer_end_of_episode">Stop at end of episode</string>
+    <string name="sleep_timer_end_of_episode_short">End of ep.</string>
+    <string name="sleep_timer_cancel">Cancel timer</string>
+    <string name="sleep_timer_remaining_prefix">%1$s left</string>
+    <string name="sleep_timer_end_of_episode_active">Stops at end of episode</string>
+    <string name="sleep_timer_fading_out">Fading out…</string>
 
-    <!-- 页面与系统工具 -->
-    <string name="tools_section_title">页面与后台设置</string>
-    <string name="action_refresh_page">刷新页面</string>
-    <string name="action_go_home">回到首页</string>
-    <string name="action_retry">重新加载</string>
-    <string name="action_share_page">分享当前链接</string>
-    <string name="action_stop_and_exit">停止并退出后台</string>
-    <string name="action_download_audio">下载本页音频</string>
-    <string name="download_resolving">检测可下载性…</string>
-    <string name="download_started">已开始下载：%1$s（保存至 Download/ApplePodcasts）</string>
-    <string name="download_show_page_hint">请先点进具体单集页面后再下载</string>
-    <string name="download_not_episode_page">当前页面不是播客单集页，请打开单集后再下载</string>
-    <string name="download_unsupported_stream">当前音频为加密流或分段流（HLS/DASH），暂不支持直接下载。</string>
-    <string name="download_page_audio_not_found">未在当前页面找到可下载的音频地址</string>
-    <string name="download_failed">发起下载失败，请稍后重试</string>
-    <string name="download_failed_with_detail">系统下载管理器拒绝了该任务：%1$s</string>
-    <string name="download_error_dialog_title">无法下载当前音频</string>
-    <string name="download_error_dialog_ok">知道了</string>
-    <string name="download_err_access_denied">音频源拒绝访问（HTTP %1$d，服务器：%2$s）。\n常见原因：该单集属于付费订阅频道、存在地区限制，或托管平台禁止直接下载。</string>
-    <string name="download_err_source_gone">音频源文件不存在或已被删除（HTTP %1$d，服务器：%2$s）。</string>
-    <string name="download_err_server">音频服务器返回异常（HTTP %1$d，服务器：%2$s），请稍后重试。</string>
-    <string name="download_err_timeout">连接音频服务器超时（%1$s）。\n请检查网络连接，或确认代理已覆盖该音频域名。</string>
-    <string name="download_err_ssl">音频服务器 SSL 安全证书异常（%1$s），系统下载管理器无法完成下载。</string>
-    <string name="download_err_dns">无法解析音频服务器域名（%1$s）。\n请检查网络或代理设置。</string>
-    <string name="download_err_network">无法连接音频服务器（%1$s）：%2$s。\n请检查网络或代理设置。</string>
-    <string name="download_err_too_many_redirects">音频地址重定向次数过多，无法解析到真实音频文件。</string>
-    <string name="download_err_not_audio">服务器返回的不是音频文件（可能是网页或验证页），无法下载。</string>
-    <string name="download_err_empty_file">音频源返回了空文件（0 字节），无法下载。</string>
-    <string name="action_battery_optimization">允许后台使用</string>
-    <string name="battery_optimization_already_ignored">已允许后台使用</string>
+    <!-- Page & system tools -->
+    <string name="tools_section_title">Page &amp; Background Settings</string>
+    <string name="proxy_dialog_title">Proxy Settings</string>
+    <string name="proxy_button_unconfigured">Proxy · Not configured</string>
+    <string name="proxy_button_configured">Proxy · %1$s</string>
+    <string name="proxy_enable_switch">Enable custom proxy</string>
+    <string name="proxy_saved_config">Proxy settings saved (%1$s)</string>
+    <string name="proxy_configure_first">Please enter proxy host and port first</string>
+    <string name="proxy_protocol_label">Proxy Protocol</string>
+    <string name="proxy_protocol_http" translatable="false">HTTP</string>
+    <string name="proxy_protocol_socks5" translatable="false">SOCKS5</string>
+    <string name="proxy_host_hint">Proxy host (e.g. 127.0.0.1)</string>
+    <string name="proxy_port_hint">Port (1–65535)</string>
+    <string name="proxy_err_host_required">Please enter a proxy server address</string>
+    <string name="proxy_err_host_invalid">Invalid proxy host; enter only a hostname or IP address</string>
+    <string name="proxy_err_port_invalid">Enter a valid port number between 1 and 65535</string>
+    <string name="proxy_save">Save</string>
+    <string name="proxy_cancel">Cancel</string>
+    <string name="proxy_applied_enabled">Proxy enabled: %1$s</string>
+    <string name="proxy_applied_disabled">Custom proxy disabled</string>
+    <string name="proxy_unsupported">Custom proxy is not supported by the current system WebView</string>
+    <string name="proxy_apply_failed">Failed to apply proxy: %1$s</string>
+    <string name="error_unknown">Unknown error</string>
+    <string name="common_unknown_host">unknown</string>
+    <string name="download_progress_starting">Downloading via proxy…</string>
+    <string name="download_completed_notification">Saved to Download/ApplePodcasts/%1$s</string>
+    <string name="download_failed_notification">Download failed: %1$s</string>
+    <string name="download_err_create_file">Unable to create download file</string>
+    <string name="download_err_write_file">Unable to write download file</string>
+    <string name="download_err_network_generic">Network error</string>
+    <string name="download_err_redirect_missing_location">Redirect response is missing target location</string>
+    <string name="download_err_too_many_redirects_short">Too many redirects</string>
+    <string name="download_err_connection_interrupted">Connection interrupted</string>
+    <string name="action_refresh_page">Refresh</string>
+    <string name="action_go_home">Home</string>
+    <string name="action_retry">Reload</string>
+    <string name="action_share_page">Share Link</string>
+    <string name="action_stop_and_exit">Stop &amp; Exit</string>
+    <string name="action_download_audio">Download Audio</string>
+    <string name="download_resolving">Checking audio…</string>
+    <string name="download_started">Download started: %1$s (saved to Download/ApplePodcasts)</string>
+    <string name="download_show_page_hint">Open a specific episode page before downloading</string>
+    <string name="download_not_episode_page">This is not a podcast episode page. Open an episode to download.</string>
+    <string name="download_unsupported_stream">This audio uses an encrypted or segmented stream (HLS/DASH) and cannot be downloaded directly.</string>
+    <string name="download_page_audio_not_found">No downloadable audio URL found on this page</string>
+    <string name="download_failed">Failed to start download. Please try again later.</string>
+    <string name="download_failed_with_detail">System download manager rejected the task: %1$s</string>
+    <string name="download_error_dialog_title">Unable to Download Audio</string>
+    <string name="download_error_dialog_ok">OK</string>
+    <string name="download_err_access_denied">The audio source denied access (HTTP %1$d, server: %2$s).\nCommon causes: subscriber-only episode, regional restrictions, or direct downloads are blocked by the host.</string>
+    <string name="download_err_source_gone">The audio file was not found or has been removed (HTTP %1$d, server: %2$s).</string>
+    <string name="download_err_server">The audio server returned an error (HTTP %1$d, server: %2$s). Please try again later.</string>
+    <string name="download_err_timeout">Timed out connecting to the audio server (%1$s).\nPlease check your network connection or make sure your proxy covers this audio domain.</string>
+    <string name="download_err_ssl">SSL certificate error on the audio server (%1$s). The system download manager cannot complete the download.</string>
+    <string name="download_err_dns">Unable to resolve audio server domain (%1$s).\nPlease check your network or proxy settings.</string>
+    <string name="download_err_network">Unable to connect to the audio server (%1$s): %2$s.\nPlease check your network or proxy settings.</string>
+    <string name="download_err_too_many_redirects">Too many redirects while resolving the audio file URL.</string>
+    <string name="download_err_not_audio">The server did not return an audio file (it may be a webpage or verification page), so it cannot be downloaded.</string>
+    <string name="download_err_empty_file">The audio source returned an empty file (0 bytes) and cannot be downloaded.</string>
+    <string name="action_battery_optimization">Allow Background</string>
+    <string name="battery_optimization_already_ignored">Background Allowed</string>
 
-    <!-- 提示信息 -->
-    <string name="notification_permission_rationale">请授予通知权限，以便在通知栏和锁屏界面显示音频控制并保持后台播放</string>
-    <string name="external_link_open_failed">未找到可打开此链接的应用</string>
-    <string name="page_load_error_title">无法连接页面</string>
-    <string name="page_load_error_message">无法连接到 Apple Podcasts，请检查网络连接或代理设置后重试。</string>
+    <!-- Notices & page load errors -->
+    <string name="notification_permission_rationale">Please grant notification permission to show audio controls in the notification shade and lock screen and keep background playback active</string>
+    <string name="external_link_open_failed">No app found to open this link</string>
+    <string name="page_load_error_title">Unable to Connect</string>
+    <string name="page_load_error_message">Could not connect to Apple Podcasts. Please check your network or proxy settings and try again.</string>
 
-    <!-- 播放失败原因提示 -->
-    <string name="playback_err_dialog_ok">知道了</string>
-    <string name="playback_err_title_app_open">需要跳转 Apple「播客」应用</string>
-    <string name="playback_err_msg_app_open">该操作尝试调起苹果原生「播客」App 打开（Android 系统无此官方应用，已拦截跳转）。\n\n请留在当前页面直接点击单集旁的「播放」按钮收听；若单集受限，请先登录 Apple 账号。</string>
-    <string name="playback_err_title_app_subscribe">无法在当前端开通订阅</string>
-    <string name="playback_err_msg_app_subscribe">该内容需要开通 Apple Podcasts 付费订阅，页面尝试跳转苹果原生「播客」App（Android 系统无此应用，已拦截跳转）。\n\n• 若尚未订阅：Apple 仅支持在 iPhone、iPad 或 Mac 的「播客」App 内购买订阅。\n• 若已开通订阅：请先在页面内登录对应的 Apple 账号后再试。</string>
-    <string name="playback_err_title_drm">无法播放加密音频</string>
-    <string name="playback_err_msg_drm">该单集采用了 Apple FairPlay 数字版权加密（常见于付费订阅频道或会员专享单集），Android 系统 WebView 暂不支持解码此类苹果专属加密音频，仅可在苹果设备上收听。</string>
-    <string name="playback_err_title_subscriber">付费订阅专享内容</string>
-    <string name="playback_err_msg_subscriber_signed_out">该单集属于「订阅者专享」付费内容，当前未登录 Apple 账号，无法播放。\n\n• 若已订阅该频道：请先在网页端登录购买订阅的 Apple 账号。\n• 若尚未订阅：Apple 仅支持在苹果设备原生「播客」App 内开通订阅（且部分加密单集仅限苹果设备播放）。</string>
-    <string name="playback_err_msg_subscriber_signed_in">该单集属于「订阅者专享」付费内容，当前无法播放。\n\n请确认当前登录的 Apple 账号已有效订阅该节目频道；若已订阅仍无法播放，说明该频道启用了 Apple 专属 DRM 加密，仅支持在苹果设备「播客」App 内收听。</string>
-    <string name="playback_err_title_explicit">受限内容需登录播放</string>
-    <string name="playback_err_msg_explicit_signed_out">该单集带有「儿童不宜（Explicit 🅴）」分级标识。根据 Apple Podcasts 网页端规则，未登录状态下无法播放此类单集，请先点击页面中的「登录」按钮登录 Apple 账号后再试。</string>
-    <string name="playback_err_msg_explicit_signed_in">该单集带有「儿童不宜（Explicit 🅴）」分级标识，当前 Apple 账号所在地区或内容与隐私访问限制阻止了播放。</string>
-    <string name="playback_err_title_auth">暂无播放权限</string>
-    <string name="playback_err_msg_api_auth_signed_out">Apple 播客接口拒绝了播放请求（HTTP %1$d）。该单集可能需要先登录 Apple 账号（如儿童不宜或订阅内容），请登录后再试。</string>
-    <string name="playback_err_msg_api_auth_signed_in">Apple 播客接口拒绝了播放请求（HTTP %1$d）。该单集可能属于未开通的付费订阅频道，或在当前账号所在地区不可用。</string>
-    <string name="playback_err_title_network">无法连接音频服务器</string>
-    <string name="playback_err_msg_timeout">连接播客音频服务器超时或被阻断（%1$s）。\n\n免费播客的音频通常托管在创作者使用的境外第三方服务器上（而非 Apple 服务器），请检查网络连接，或确认代理规则已覆盖该音频域名。</string>
-    <string name="playback_err_msg_dns">无法解析播客音频服务器域名（%1$s）。\n\n该单集音频托管在第三方平台，请检查网络 DNS 或确认代理规则已覆盖该域名。</string>
-    <string name="playback_err_msg_ssl">播客音频服务器 SSL 安全证书校验异常（%1$s），无法建立安全音频连接，请检查网络或代理设置。</string>
-    <string name="playback_err_title_access_denied">音频源拒绝访问</string>
-    <string name="playback_err_msg_access_denied">音频服务器拒绝了播放请求（HTTP %1$d，服务器：%2$s）。\n\n常见原因：该单集属于付费订阅专享内容、托管平台限制了当前地区 IP 访问，或存在防盗链限制。</string>
-    <string name="playback_err_msg_geo_blocked">该单集因地区版权或法律限制，无法在当前网络区域播放（HTTP %1$d，服务器：%2$s）。</string>
-    <string name="playback_err_title_source_gone">音频源已失效</string>
-    <string name="playback_err_msg_source_gone">该单集的音频源文件不存在或已被创作者删除下架（HTTP %1$d，服务器：%2$s）。</string>
-    <string name="playback_err_title_server">音频服务器异常</string>
-    <string name="playback_err_msg_server">播客音频托管服务器暂时异常（HTTP %1$d，服务器：%2$s），请稍后重试。</string>
-    <string name="playback_err_title_decode">音频格式或解码异常</string>
-    <string name="playback_err_msg_decode">浏览器无法解码或加载该音频流（服务器：%1$s）。如果是单集详情页，可点击右下角悬浮球尝试「下载本页音频」后使用本地播放器收听。</string>
-    <string name="playback_err_title_generic">当前播客无法播放</string>
-    <string name="playback_err_msg_generic">点击后未能开始播放，未获取到可用的公开音频流。\n\n常见原因：\n1. 付费订阅专享单集（需登录已订阅账号，部分加密内容仅限苹果设备「播客」App 播放）；\n2. 含「儿童不宜 🅴」标识但尚未登录 Apple 账号；\n3. 第三方播客音频托管服务器在当前网络下无法连接（请检查网络或代理规则）。</string>
+    <!-- Playback failure diagnostics -->
+    <string name="playback_err_dialog_ok">OK</string>
+    <string name="playback_err_title_app_open">Apple Podcasts App Required</string>
+    <string name="playback_err_msg_app_open">This action tried to open the native Apple Podcasts app (not available on Android; the redirect was blocked).\n\nStay on this page and tap the Play button next to an episode instead. If the episode is restricted, sign in to your Apple Account first.</string>
+    <string name="playback_err_title_app_subscribe">Subscription Unavailable Here</string>
+    <string name="playback_err_msg_app_subscribe">This content requires a paid Apple Podcasts subscription. The page tried to open the native Apple Podcasts app (not available on Android; the redirect was blocked).\n\n• Not subscribed yet: Apple only supports purchasing subscriptions in the Podcasts app on iPhone, iPad, or Mac.\n• Already subscribed: Sign in to the corresponding Apple Account on this page and try again.</string>
+    <string name="playback_err_title_drm">Cannot Play Encrypted Audio</string>
+    <string name="playback_err_msg_drm">This episode uses Apple FairPlay DRM encryption (common for paid channels or subscriber-only episodes). Android WebView cannot decode Apple-exclusive encrypted audio; it can only be played on Apple devices.</string>
+    <string name="playback_err_title_subscriber">Subscriber-Only Content</string>
+    <string name="playback_err_msg_subscriber_signed_out">This episode is subscriber-only paid content and cannot be played while signed out.\n\n• Already subscribed: Sign in to the Apple Account that holds the subscription on the web page.\n• Not subscribed yet: Apple only supports subscribing in the native Podcasts app on Apple devices (and some encrypted episodes only play on Apple devices).</string>
+    <string name="playback_err_msg_subscriber_signed_in">This episode is subscriber-only paid content and cannot be played right now.\n\nMake sure the signed-in Apple Account has an active subscription to this channel. If you are already subscribed, this channel likely uses Apple-exclusive DRM and can only be played in the Podcasts app on Apple devices.</string>
+    <string name="playback_err_title_explicit">Sign In Required for Explicit Content</string>
+    <string name="playback_err_msg_explicit_signed_out">This episode is marked Explicit (🅴). Apple Podcasts on the web requires signing in to play explicit episodes. Tap \"Sign In\" on the page to sign in to your Apple Account and try again.</string>
+    <string name="playback_err_msg_explicit_signed_in">This episode is marked Explicit (🅴), and playback is blocked by your Apple Account\'s region or Content &amp; Privacy Restrictions.</string>
+    <string name="playback_err_title_auth">Playback Not Authorized</string>
+    <string name="playback_err_msg_api_auth_signed_out">The Apple Podcasts API rejected the playback request (HTTP %1$d). This episode may require signing in to an Apple Account (such as explicit or subscriber content). Please sign in and try again.</string>
+    <string name="playback_err_msg_api_auth_signed_in">The Apple Podcasts API rejected the playback request (HTTP %1$d). This episode may belong to an unsubscribed paid channel or be unavailable in your account\'s region.</string>
+    <string name="playback_err_title_network">Unable to Reach Audio Server</string>
+    <string name="playback_err_msg_timeout">Connecting to the podcast audio server timed out or was blocked (%1$s).\n\nFree podcast audio is usually hosted on third-party servers rather than Apple servers. Please check your network connection or make sure your proxy rules cover this audio domain.</string>
+    <string name="playback_err_msg_dns">Unable to resolve the podcast audio server domain (%1$s).\n\nThis episode\'s audio is hosted on a third-party platform. Please check your DNS settings or make sure your proxy rules cover this domain.</string>
+    <string name="playback_err_msg_ssl">SSL certificate verification failed for the podcast audio server (%1$s). Unable to establish a secure audio connection. Please check your network or proxy settings.</string>
+    <string name="playback_err_title_access_denied">Audio Source Access Denied</string>
+    <string name="playback_err_msg_access_denied">The audio server rejected the playback request (HTTP %1$d, server: %2$s).\n\nCommon causes: subscriber-only content, regional IP restrictions, or hotlink protection by the hosting platform.</string>
+    <string name="playback_err_msg_geo_blocked">This episode cannot be played in your current region due to copyright or legal restrictions (HTTP %1$d, server: %2$s).</string>
+    <string name="playback_err_title_source_gone">Audio Source Unavailable</string>
+    <string name="playback_err_msg_source_gone">The audio file for this episode does not exist or has been removed by the creator (HTTP %1$d, server: %2$s).</string>
+    <string name="playback_err_title_server">Audio Server Error</string>
+    <string name="playback_err_msg_server">The podcast audio hosting server encountered a temporary error (HTTP %1$d, server: %2$s). Please try again later.</string>
+    <string name="playback_err_title_decode">Audio Format or Decoding Error</string>
+    <string name="playback_err_msg_decode">The browser could not decode or load this audio stream (server: %1$s). If you are on an episode page, tap the floating button at the bottom right to try \"Download Audio\" and play it in a local player.</string>
+    <string name="playback_err_title_generic">Unable to Play Episode</string>
+    <string name="playback_err_msg_generic">Playback did not start and no playable public audio stream was found.\n\nCommon causes:\n1. Subscriber-only episode (requires a subscribed account; some encrypted content only plays in the Podcasts app on Apple devices);\n2. Marked Explicit (🅴) while not signed in to an Apple Account;\n3. Third-party podcast hosting server is unreachable on your current network (check your network or proxy rules).</string>
 </resources>

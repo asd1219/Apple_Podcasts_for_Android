@@ -98,7 +98,7 @@ object ArtworkLoader {
     private fun downloadBytes(urlString: String): ByteArray? {
         var connection: HttpURLConnection? = null
         return try {
-            connection = (URL(urlString).openConnection() as HttpURLConnection).apply {
+            connection = CustomProxyManager.openHttpConnection(URL(urlString)).apply {
                 connectTimeout = TIMEOUT_MS
                 readTimeout = TIMEOUT_MS
                 instanceFollowRedirects = true
